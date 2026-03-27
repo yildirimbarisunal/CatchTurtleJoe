@@ -21,7 +21,24 @@ timer_text.hideturtle()
 timer_text.goto(0,280)
 time_limit = 10
 start_time = time.time()
+
 game_stop = False
+score_board = turtle.Turtle()
+score_board.color("black")
+score_board.penup()
+score_board.hideturtle()
+score_board.goto(0,260)
+game_score=0
+
+def joe_scored(x,y):
+    if game_stop == True:
+        return
+    else:
+        global game_score
+        game_score += 1
+        score_board.clear()
+        score_board.write(f"Score: {game_score}",False,"center",font=("Arial", 15, "bold"))
+
 # joe movement
 def joe_random_position():
     global game_stop
@@ -32,7 +49,7 @@ def joe_random_position():
         joe.goto(randint(-250,250),randint(-250,250))
         game_screen.ontimer(joe_random_position,1000)
         game_screen.update()
-
+#timer
 def print_time():
     global game_stop
     if game_stop == True:
@@ -49,7 +66,10 @@ def print_time():
         timer_text.write("GAME OVER!",False,"center", font=("Arial", 24, "bold"))
         game_stop = True
 
+
 joe_random_position()
 print_time()
+game_screen.listen()
+joe.onclick(joe_scored)
 game_screen.update()
 game_screen.mainloop()
